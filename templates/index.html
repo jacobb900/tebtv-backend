@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Teb.tv</title>
+</head>
+<body>
+  <h1>Teb.tv 🎬</h1>
+
+  <form action="/add" method="post">
+    <p>Tytuł: <input name="title" required></p>
+    <p>Link YouTube: <input name="url" required></p>
+    <button type="submit">Dodaj film</button>
+  </form>
+
+  <h2>Filmy:</h2>
+  <ul>
+    {% for v in videos %}
+      <li><a href="/video/{{ v.id }}">{{ v.title }}</a></li>
+    {% else %}
+      <li>Brak filmów 😢</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
